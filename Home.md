@@ -1,1 +1,1 @@
-Welcome to the eric-blog wiki!
+Just some technical or non-technical blogs.
