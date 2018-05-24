@@ -169,6 +169,9 @@ They are in the same local network.
     - **MB** -> **MA**  
       msg count: `10000`, during: `22895 ms`, per req: `2.289500 ms`
 
+**Tips:**  
+* `->` means the direction from client to server, e.g `MA -> MB`, means a client on MA connect to the server on MB)
+
 **Summary:**
 * Obviously, when running 2 processes on 2 different host, will get additional delay, about `2.2 ms` for each round of ping/pong msg on my laptops in the local network.
 
