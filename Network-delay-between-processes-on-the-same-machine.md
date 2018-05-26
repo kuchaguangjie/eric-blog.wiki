@@ -103,7 +103,7 @@ The tcp server/client is written in golang.
 
 **tcp_client_simple.go:**
 
-// simple tpc - client,
+	// simple tpc - client,
 	// refer: https://systembash.com/a-simple-go-tcp-server-and-tcp-client
 
 	package main
