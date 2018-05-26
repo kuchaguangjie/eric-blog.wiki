@@ -18,7 +18,8 @@ If they are put on the same machine, will the communication speed up dramaticall
 The tcp server/client is written in golang.
 
 **tcp_server_simple.go:**
-// simple tpc - server,
+
+	// simple tpc - server,
 	// refer: https://coderwall.com/p/wohavg/creating-a-simple-tcp-server-in-go
 	package main
 
