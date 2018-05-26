@@ -18,12 +18,12 @@ If they are put on the same machine, will the communication speed up dramaticall
 The tcp server/client is written in golang.
 
 **tcp_server_simple.go:**
-
-	// simple tpc - server,
+// simple tpc - server,
 	// refer: https://coderwall.com/p/wohavg/creating-a-simple-tcp-server-in-go
 	package main
 
 	import (
+		"flag"
 		"fmt"
 		"net"
 		"os"
@@ -33,21 +33,36 @@ The tcp server/client is written in golang.
 		CONN_HOST = "localhost"
 		// CONN_HOST = "192.168.0.145" // MA
 		// CONN_HOST = "192.168.0.109" // MB
-		CONN_PORT = "3333"
+		CONN_PORT = 3333
 		CONN_TYPE = "tcp"
 		DUMMY_ACK = "ok"
 	)
 
+	// read address from command args,
+	func readAddress() string {
+		// register flags,
+		host := flag.String("h", CONN_HOST, "hostname")
+		port := flag.Int("p", CONN_PORT, "port")
+
+		// parse flags,
+		flag.Parse()
+
+		return fmt.Sprintf("%s:%d", *host, *port)
+	}
+
 	func main() {
+		// read address from command line,
+		address := readAddress()
+
 		// Listen for incoming connections.
-		l, err := net.Listen(CONN_TYPE, CONN_HOST+":"+CONN_PORT)
+		l, err := net.Listen(CONN_TYPE, address)
 		if err != nil {
 			fmt.Println("Error listening:", err.Error())
 			os.Exit(1)
 		}
 		// Close the listener when the application closes.
 		defer l.Close()
-		fmt.Println("Listening on " + CONN_HOST + ":" + CONN_PORT)
+		fmt.Println("Listening on " + address)
 		for {
 			// Listen for an incoming connection.
 			conn, err := l.Accept()
@@ -87,13 +102,14 @@ The tcp server/client is written in golang.
 
 **tcp_client_simple.go:**
 
-	// simple tpc - client,
+// simple tpc - client,
 	// refer: https://systembash.com/a-simple-go-tcp-server-and-tcp-client
 
 	package main
 
 	import (
 		"bufio"
+		"flag"
 		"fmt"
 		"net"
 		"os"
@@ -104,16 +120,30 @@ The tcp server/client is written in golang.
 		CONN_HOST = "localhost"
 		// CONN_HOST = "192.168.0.145"	// MA
 		// CONN_HOST = "192.168.0.109" // MB
-		CONN_PORT = "3333"
+		CONN_PORT = 3333
 		CONN_TYPE = "tcp"
 		DUMMY_MSG = "hello"
 		MAX_MSG   = 10000
 	)
 
+	// read address from command args,
+	func readAddress() string {
+		// register flags,
+		host := flag.String("h", CONN_HOST, "hostname")
+		port := flag.Int("p", CONN_PORT, "port")
+
+		// parse flags,
+		flag.Parse()
+
+		return fmt.Sprintf("%s:%d", *host, *port)
+	}
+
 	func tcpClient() {
+		// read address from command line,
+		address := readAddress()
 
 		// connect to this socket
-		conn, err := net.Dial(CONN_TYPE, CONN_HOST+":"+CONN_PORT)
+		conn, err := net.Dial(CONN_TYPE, address)
 		if err != nil {
 			fmt.Println("Error connecting: ", err.Error())
 			os.Exit(1)
@@ -143,9 +173,8 @@ The tcp server/client is written in golang.
 	}
 
 **How to run:**  
-* Modify the `CONN_HOST` part before run, for both server & client.
-* Run server via `go run tcp_server_simple.go`
-* Run client via `go run tcp_client_simple.go`, it will send a batch of msg in a single connection, in ping-pong mode.
+* Run server via `go run tcp_server_simple.go` or `go run tcp_server_simple.go -h 192.168.0.145`, _(host default to `localhost`, could specify the host to listen)_
+* Run client via `go run tcp_client_simple.go` or `go run tcp_client_simple.go -h 192.168.0.145`, it will send a batch of msg in a single connection, in ping-pong mode.
 * Then the client will print a summary after a connection is done.
 
 Testing - result
@@ -177,4 +206,4 @@ They are in the same local network.
 
 TODO
 ---
-* Read host & msg batch size from command line, or from config file.
+* Read msg batch size from command line.
