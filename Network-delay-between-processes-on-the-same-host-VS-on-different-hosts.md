@@ -175,7 +175,7 @@ The tcp server/client is written in golang.
 
 **How to run:**  
 * Run server via `go run tcp_server_simple.go` or `go run tcp_server_simple.go -h 192.168.0.145`, _(host default to `localhost`, could specify the host to listen)_
-* Run client via `go run tcp_client_simple.go` or `go run tcp_client_simple.go -h 192.168.0.145`, it will send a batch of msg in a single connection, in ping-pong mode.
+* Run client via `go run tcp_client_simple.go` or `go run tcp_client_simple.go -h 192.168.0.145`, _(host default to `localhost`, could specify the host to connect)_, it will send a batch of msg in a single connection, in ping-pong mode.
 * Then the client will print a summary after a connection is done.
 
 Testing - result
