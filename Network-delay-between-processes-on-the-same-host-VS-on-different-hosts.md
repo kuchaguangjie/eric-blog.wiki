@@ -1,5 +1,5 @@
 _(Previously I have asked a question on StackExchange sites: https://networkengineering.stackexchange.com/questions/50591 .  
-But it seems the question would be marked as off-topic in any sub-site of StackExchange, thus can't find a single site to put it, so I did a bit testing on my own, and kind get the answer I would like to know.)_
+But it seems the question would be marked as off-topic in any sub-site of StackExchange, thus can't find a single site to put it, so I did a bit testing on my own, and kinda get the answer I would like to know.)_
 
 **About the question**
 ---
