@@ -9,13 +9,13 @@ Could not declare the same variable at the same scope twice.
 It only sees variable in current local scope.  
 Each time use `:=` must have at least one new variable in the list, to be declared in current scope.
 
-**Rules** for `:=` - declare or assign:  
+**Rules - declare or assign:**  
 * If a variable already exists in current scope.  
   Then will reassign it, without creating a new variable.
 * If a variable not exists in current scope yet.  
   Then will declare a new one in current scope, and hide variable in outer scope if anY.
 
-**Usage: ** 
+**Usage**:  
 * Reassign `err` variable multiple times, when check error conditions in the same scope.  
 
 e.g:
