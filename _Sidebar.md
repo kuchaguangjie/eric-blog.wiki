@@ -7,4 +7,5 @@
 
 * Go
   - [variable Redeclare & Reassign](https://github.com/kuchaguangjie/eric-blog/wiki/Go---variable-Redeclare-&-Reassign)
+  - [break & continue in switch](https://github.com/kuchaguangjie/eric-blog/wiki/Go---break-&-continue-in-switch)
 
