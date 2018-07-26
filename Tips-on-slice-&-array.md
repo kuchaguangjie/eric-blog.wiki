@@ -2,7 +2,7 @@
 
 ## array
 
-Go's array is quiet different from C'.
+Go's array is quiet different from C.
 
 **Tips:**
 * size of array is part of its type.  
@@ -20,6 +20,7 @@ In go, most of time, array is not used directly, but use slice instead.
 ## slice
 
 slice is a wrapper of array, it has a field that point to the underling array.
+It's more common & convenient to use, so most of the time just use slice instead of array.
 
 It has another 2 fields:  
 * length  
