@@ -1,4 +1,4 @@
-# slice & array tricks
+# Tips on slice & array
 
 ## array
 
